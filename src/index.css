@@ -1,0 +1,234 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+  --font-sans: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Newsreader", Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* 4-tier Light Surface Elevation — clear figure-ground separation */
+  --bg-page: #ece9e1;
+  --bg-masthead: #f6f4ef;
+  --bg-card: #ffffff;
+  --bg-control: #f8f7f3;
+  --bg-raised: #e3dfd5;
+  --bg-raised-hover: #d7d2c6;
+  --bg-input: #ffffff;
+
+  /* 4-tier Structural Border System — clearly visible on all monitors */
+  --hairline: #e2ded4;
+  --border-default: #ccc7ba;
+  --border-control: #b2ac9d;
+  --border-strong: #7d776a;
+
+  /* High-Contrast Ink Hierarchy (18.6:1 / 10.9:1 / 6.5:1 on white) */
+  --text-primary: #141311;
+  --text-secondary: #3d3a34;
+  --text-muted: #5f5a50;
+
+  /* Bookbinder's Vermilion Accent (>= 5.8:1 button, >= 7.1:1 ink) */
+  --accent: #a8321b;
+  --accent-ink: #962914;
+  --accent-soft: #fbeae6;
+  --accent-border: #e09c8e;
+
+  /* High-separation Chart Series Ramp */
+  --series-2: #3d3a34;
+  --series-3: #857e71;
+  --series-4: #c2bcb0;
+
+  /* Primary CTA Button */
+  --btn-fill: #141311;
+  --btn-fill-hover: #2b2925;
+  --btn-text: #ffffff;
+
+  /* Toned High-Contrast Semantic States */
+  --positive: #116932;
+  --positive-soft: #e6f5ec;
+  --positive-border: #8fd1a8;
+  --negative: #b91c1c;
+  --negative-soft: #fef2f2;
+  --negative-border: #f5b5b5;
+
+  --shadow-card: 0 1px 3px rgba(20, 19, 17, 0.06), 0 1px 2px rgba(20, 19, 17, 0.04);
+  --shadow-active: 0 1px 2px rgba(20, 19, 17, 0.08);
+  --shadow-floating: 0 16px 36px rgba(20, 19, 17, 0.16);
+  --top-highlight: none;
+}
+
+html.dark {
+  color-scheme: dark;
+
+  /* 4-tier Dark Surface Elevation — deep obsidian ground vs crisp slate-stone cards */
+  --bg-page: #10100f;
+  --bg-masthead: #151513;
+  --bg-card: #1c1c19;
+  --bg-control: #252521;
+  --bg-raised: #2b2a26;
+  --bg-raised-hover: #363530;
+  --bg-input: #141412;
+
+  /* 4-tier Dark Border System */
+  --hairline: #2b2a26;
+  --border-default: #383732;
+  --border-control: #4f4d46;
+  --border-strong: #78756b;
+
+  /* High-Contrast Dark Ink Hierarchy (15.6:1 / 10.1:1 / 5.8:1 on card) */
+  --text-primary: #f5f3ec;
+  --text-secondary: #cbc7bc;
+  --text-muted: #9a9589;
+
+  /* Luminous Terracotta Accent */
+  --accent: #e56b4e;
+  --accent-ink: #ff9880;
+  --accent-soft: rgba(229, 107, 78, 0.18);
+  --accent-border: rgba(229, 107, 78, 0.48);
+
+  /* High-separation Dark Chart Series Ramp */
+  --series-2: #cbc7bc;
+  --series-3: #7d796f;
+  --series-4: #45433d;
+
+  /* Primary CTA Button on Dark: crisp off-white with deep dark ink */
+  --btn-fill: #f5f3ec;
+  --btn-fill-hover: #e2dfd5;
+  --btn-text: #10100f;
+
+  /* High-Contrast Dark Semantic States */
+  --positive: #6ee7a8;
+  --positive-soft: rgba(76, 195, 138, 0.16);
+  --positive-border: rgba(110, 231, 168, 0.4);
+  --negative: #fca5a5;
+  --negative-soft: rgba(239, 68, 68, 0.18);
+  --negative-border: rgba(252, 165, 165, 0.4);
+
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-active: 0 1px 2px rgba(0, 0, 0, 0.45);
+  --shadow-floating: 0 20px 48px rgba(0, 0, 0, 0.65);
+  --top-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  ::selection {
+    background-color: var(--accent-soft);
+    color: var(--text-primary);
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.015em;
+}
+
+.font-mono-figure {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.surface-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-default);
+  box-shadow: var(--shadow-card), var(--top-highlight);
+  transition:
+    border-color 150ms var(--ease-out),
+    background-color 150ms var(--ease-out);
+}
+
+.surface-card:hover {
+  border-color: var(--border-control);
+}
+
+.active-surface {
+  box-shadow: var(--shadow-active), var(--top-highlight);
+}
+
+.ui-press {
+  transition:
+    color 150ms var(--ease-out),
+    background-color 150ms var(--ease-out),
+    border-color 150ms var(--ease-out),
+    opacity 150ms var(--ease-out),
+    transform 150ms var(--ease-out);
+}
+
+.ui-press:active {
+  transform: scale(0.98);
+}
+
+@keyframes content-rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-view-enter {
+  animation: content-rise 320ms var(--ease-out) both;
+}
+
+@keyframes sheet-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-sheet-enter {
+  animation: sheet-rise 200ms var(--ease-out) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-view-enter,
+  .animate-sheet-enter {
+    animation: none;
+  }
+  .ui-press,
+  .surface-card {
+    transition: none;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
